@@ -1,0 +1,102 @@
+// Capitolo 2 - Insiemi di definizione
+var T = String.raw;
+capitolo(2, [
+  { id: "2-1", sec: "2.1", level: 1, type: "interval", pool: ["dominio"],
+    text: T`Determinare l'insieme di definizione di $f(x)=\sqrt{x^2-5x+6}$.`,
+    answer: "]-inf,2] U [3,+inf[",
+    solution: [T`Serve $x^2-5x+6\ge0$, cioè $(x-2)(x-3)\ge0$.`, T`Valori esterni alle radici: $x\le2$ oppure $x\ge3$.`] },
+
+  { id: "2-2", sec: "2.1", level: 1, type: "interval", pool: ["dominio"],
+    text: T`Determinare l'insieme di definizione di $f(x)=\log\dfrac{x-1}{x+2}$.`,
+    answer: "]-inf,-2[ U ]1,+inf[",
+    solution: [T`Serve $\dfrac{x-1}{x+2}>0$.`, T`Numeratore e denominatore concordi: $x<-2$ oppure $x>1$.`] },
+
+  { id: "2-3", sec: "2.1", level: 2, type: "interval", pool: ["dominio"],
+    text: T`Determinare l'insieme di definizione di $f(x)=\dfrac{\sqrt{4-x^2}}{|x|-1}$.`,
+    answer: "[-2,-1[ U ]-1,1[ U ]1,2]",
+    solution: [T`Radicando: $4-x^2\ge0\iff -2\le x\le2$.`, T`Denominatore: $|x|\ne1$, cioè $x\ne\pm1$.`,
+      T`Insieme di definizione: $[-2,-1[\,\cup\,]-1,1[\,\cup\,]1,2]$.`] },
+
+  { id: "2-4", sec: "2.2", level: 1, type: "interval", pool: ["dominio"],
+    text: T`Determinare l'insieme di definizione di $f(x)=\arcsin\dfrac{x+1}{2}$.`,
+    answer: "[-3,1]",
+    solution: [T`Serve $-1\le\dfrac{x+1}2\le1$, cioè $-2\le x+1\le2$.`, T`Quindi $-3\le x\le1$.`] },
+
+  { id: "2-5", sec: "2.2", level: 2, type: "interval", pool: ["dominio"],
+    text: T`Determinare l'insieme di definizione di $f(x)=\sqrt{\log(x^2-3)}$.`,
+    answer: "]-inf,-2] U [2,+inf[",
+    solution: [T`Logaritmo: $x^2-3>0$. Radice: $\log(x^2-3)\ge0\iff x^2-3\ge1$.`,
+      T`La seconda condizione implica la prima: $x^2\ge4\iff x\le-2$ oppure $x\ge2$.`] },
+
+  { id: "2-6", sec: "2.2", level: 2, type: "interval", pool: ["dominio"],
+    text: T`Determinare l'insieme di definizione di $f(x)=\sqrt{\log_{1/2}(x-1)}$.`,
+    answer: "]1,2]",
+    hints: [T`La base $\frac12$ è minore di $1$: $\log_{1/2}$ è decrescente.`],
+    solution: [T`Logaritmo: $x>1$. Radice: $\log_{1/2}(x-1)\ge0=\log_{1/2}1$.`,
+      T`Poiché $\log_{1/2}$ è decrescente, il verso si inverte: $x-1\le1$, cioè $x\le2$.`, T`Insieme di definizione: $]1,2]$.`] },
+
+  { id: "2-7", sec: "2.2", level: 2, type: "interval", pool: ["dominio"],
+    text: T`Determinare l'insieme di definizione di $f(x)=\sqrt{2^x-4^x}$.`,
+    answer: "]-inf,0]",
+    solution: [T`Serve $2^x-4^x\ge0$, cioè $2^x(1-2^x)\ge0$.`, T`Poiché $2^x>0$: $2^x\le1\iff x\le0$.`] },
+
+  { id: "2-8", sec: "2.2", level: 2, type: "interval", pool: ["dominio"],
+    text: T`Determinare l'insieme di definizione di $f(x)=\log\left(\arccos x-\dfrac\pi3\right)$.`,
+    answer: "[-1,1/2[",
+    solution: [T`$\arccos$: $-1\le x\le1$. Logaritmo: $\arccos x>\frac\pi3=\arccos\frac12$.`,
+      T`$\arccos$ è decrescente, quindi $x<\frac12$.`, T`Insieme di definizione: $\left[-1,\frac12\right[$.`] },
+
+  { id: "2-9", sec: "2.2", level: 3, type: "interval", pool: ["dominio"],
+    text: T`Determinare l'insieme di definizione di $f(x)=\left(x^2-1\right)^{\log x}$.`,
+    answer: "]1,+inf[",
+    hints: [T`Una potenza con esponente variabile $a(x)^{b(x)}$ si definisce come $e^{b(x)\log a(x)}$: serve la base strettamente positiva.`],
+    solution: [T`$f(x)=e^{\log x\,\log(x^2-1)}$: servono $x>0$ e $x^2-1>0$.`, T`Quindi $x>1$.`] },
+
+  { id: "2-10", sec: "2.3", level: 2, tag: "esame", fonte: "Prova intercorso 27/01/2025", type: "interval", pool: ["dominio"],
+    text: T`Determinare l'insieme di definizione di $$f(x)=\sqrt{\log(x^2-4)-\log(x-2)}+\sqrt{9-x^2}.$$`,
+    answer: "]2,3]",
+    hints: [T`Prima scrivi le condizioni di esistenza dei due logaritmi; poi, dove sono entrambi definiti, usa le proprietà dei logaritmi.`],
+    solution: [T`Logaritmi: $x^2-4>0$ e $x-2>0$, cioè $x>2$.`,
+      T`Per $x>2$: $\log(x^2-4)-\log(x-2)=\log\dfrac{(x-2)(x+2)}{x-2}=\log(x+2)\ge0\iff x\ge-1$: sempre vero.`,
+      T`Seconda radice: $9-x^2\ge0\iff -3\le x\le3$.`, T`Insieme di definizione: $]2,3]$.`] },
+
+  { id: "2-11", sec: "2.3", level: 2, tag: "esame", fonte: "Prova intercorso 27/01/2025", type: "interval", pool: ["dominio"],
+    text: T`Determinare l'insieme di definizione di $$g(x)=\left(\arcsin\left(x^2+\tfrac12\right)+\sqrt{\sqrt{x^2+1}-x}\right)^{\sin x}.$$`,
+    answer: "[-sqrt(2)/2, sqrt(2)/2]",
+    solution: [T`Esponente variabile: la base deve essere $>0$.`,
+      T`$\arcsin$: $-1\le x^2+\frac12\le1\iff x^2\le\frac12\iff |x|\le\frac{\sqrt2}2$.`,
+      T`$\sqrt{x^2+1}-x>0$ per ogni $x$ (perché $\sqrt{x^2+1}>|x|\ge x$): la radice esterna è sempre definita.`,
+      T`Base: $\arcsin(x^2+\frac12)\ge\arcsin\frac12=\frac\pi6>0$, sommato a un termine positivo: sempre $>0$.`,
+      T`Insieme di definizione: $\left[-\frac{\sqrt2}2,\frac{\sqrt2}2\right]$.`] },
+
+  { id: "2-12", sec: "2.3", level: 3, tag: "esame", fonte: "Prova scritta 14/01/2026", type: "interval", pool: ["dominio"],
+    text: T`Determinare l'insieme di definizione di $$f(x)=\left(\sqrt{2\log^2 x-\log x}-\log x\right)^{\pi}$$ (la potenza con esponente reale non intero si considera definita per base strettamente positiva).`,
+    answer: "]0,1[ U ]e,+inf[",
+    hints: [T`Poni $t=\log x$ e studia $\sqrt{2t^2-t}>t$.`],
+    solution: [T`Serve $x>0$. Posto $t=\log x$: radicando $2t^2-t\ge0\iff t\le0$ oppure $t\ge\frac12$.`,
+      T`Base: $\sqrt{2t^2-t}>t$. Se $t<0$ è vera (primo membro $\ge0>t$); per $t=0$ la base vale $0$: esclusa.`,
+      T`Se $t\ge\frac12$, elevando al quadrato: $2t^2-t>t^2\iff t(t-1)>0\iff t>1$.`,
+      T`Quindi $t<0$ oppure $t>1$, cioè $0<x<1$ oppure $x>e$.`] },
+
+  { id: "2-13", sec: "2.3", level: 2, tag: "esame", fonte: "Prova scritta 04/06/2025", type: "interval", pool: ["dominio"],
+    text: T`Determinare l'insieme di definizione di $$f(x)=\left(\log\left(\sqrt{x^2+1}+\arcsin\frac{1}{x^2+1}\right)\right)^{\frac{1}{\sqrt{x^2-4}}}.$$`,
+    answer: "]-inf,-2[ U ]2,+inf[",
+    solution: [T`$\frac1{x^2+1}\in]0,1]$: l'arcoseno è sempre definito e positivo.`,
+      T`Base: $\sqrt{x^2+1}\ge1$ e $\arcsin\frac1{x^2+1}>0$, quindi l'argomento del logaritmo è $>1$ e il logaritmo è $>0$ per ogni $x$.`,
+      T`Esponente: $x^2-4>0\iff |x|>2$.`, T`Insieme di definizione: $]-\infty,-2[\,\cup\,]2,+\infty[$.`] },
+
+  { id: "2-14", sec: "2.3", level: 3, tag: "esame", fonte: "Prova scritta 15/09/2025", type: "interval", pool: ["dominio"],
+    text: T`Determinare l'insieme di definizione di $$f(x)=\log\left(\frac{\arctan\left(x-1-\sqrt{x^2-4}\right)}{\sqrt{|x^2-1|}}\right).$$`,
+    answer: "[2,5/2[",
+    solution: [T`Radice interna: $x^2\ge4$, cioè $x\le-2$ o $x\ge2$; in tali punti $|x^2-1|>0$, quindi il denominatore non si annulla.`,
+      T`Logaritmo: la frazione deve essere $>0$, cioè $\arctan(x-1-\sqrt{x^2-4})>0\iff x-1>\sqrt{x^2-4}$.`,
+      T`Serve $x>1$ e, elevando al quadrato, $x^2-2x+1>x^2-4\iff x<\frac52$.`,
+      T`Intersecando con $x\ge2$: $\left[2,\frac52\right[$.`] },
+
+  { id: "2-15", sec: "2.3", level: 3, tag: "esame", fonte: "Prova scritta 02/10/2023", type: "interval", pool: ["dominio"],
+    text: T`Determinare l'insieme di definizione di $$f(x)=\frac{\log\left[\left(\frac12\right)^x-\left(\frac12\right)^{\sqrt{2-x^2}}\right]}{x^2+x+7}.$$`,
+    answer: "[-sqrt(2),1[",
+    solution: [T`Il denominatore non si annulla mai ($\Delta=1-28<0$). Radice: $|x|\le\sqrt2$.`,
+      T`Logaritmo: $\left(\frac12\right)^x>\left(\frac12\right)^{\sqrt{2-x^2}}$; la base è $<1$, quindi $x<\sqrt{2-x^2}$.`,
+      T`Se $x<0$ è vera. Se $x\ge0$: $x^2<2-x^2\iff x<1$.`, T`Insieme di definizione: $[-\sqrt2,1[$.`] }
+]);
