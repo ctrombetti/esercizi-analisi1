@@ -146,5 +146,77 @@ capitolo(12, [
     solution: [T`$|a_n|\sim\dfrac{n^2}{n^3}=\dfrac1n$: non c'è convergenza assoluta.`,
       T`Scriviamo $\dfrac{n^2-\sin n}{n^3-n^{5/2}}=\dfrac{n^2}{n^3-n^{5/2}}-\dfrac{\sin n}{n^3-n^{5/2}}$.`,
       T`La serie $\sum(-1)^n\dfrac{n^2}{n^3-n^{5/2}}=\sum(-1)^n\dfrac1{n-\sqrt n}$ converge per Leibniz ($n-\sqrt n$ è crescente per $n\ge1$); la serie $\sum(-1)^n\dfrac{\sin n}{n^3-n^{5/2}}$ converge assolutamente (termine $O(1/n^3)$).`,
-      T`Quindi la serie converge semplicemente ma non assolutamente.`] }
+      T`Quindi la serie converge semplicemente ma non assolutamente.`] },
+
+  { id: "12-a1", sec: "12.4", level: 3, tag: "esame", fonte: "Prova scritta 11/03/2024", type: "mc", pool: ["serie"],
+    text: T`La serie $$\sum_{n=1}^{+\infty}\sqrt[3]{\left(\arcsin\frac1n-\sin\frac1n\right)^2}$$`,
+    options: CARATTERE, correct: 0, noShuffle: true,
+    solution: [T`Con $t=\frac1n$: $\arcsin t-\sin t=\left(t+\frac{t^3}6\right)-\left(t-\frac{t^3}6\right)+o(t^3)=\frac{t^3}3+o(t^3)$.`,
+      T`Il termine generale è $\sim\left(\frac{1}{3n^3}\right)^{2/3}=\dfrac{1}{\sqrt[3]9\,n^2}$: converge per confronto asintotico.`] },
+
+  { id: "12-a2", sec: "12.4", level: 3, tag: "esame", fonte: "Prova scritta 12/06/2023", type: "mc", pool: ["serie"],
+    text: T`Al variare di $\alpha\in\mathbb R$, la serie $$\sum_{n=1}^{+\infty}\left(\log\sqrt{\cos\frac{1}{\sqrt n}}-\frac\alpha n\right)$$`,
+    options: [T`converge se e solo se $\alpha=-\frac14$`, T`converge se e solo se $\alpha=\frac14$`, T`converge per ogni $\alpha$`, T`diverge per ogni $\alpha$`],
+    correct: 0,
+    solution: [T`Con $t=\frac1{\sqrt n}$: $\log\cos t=-\frac{t^2}2-\frac{t^4}{12}+o(t^4)$, quindi $\log\sqrt{\cos t}=-\frac{1}{4n}-\frac1{24n^2}+o\left(\frac1{n^2}\right)$.`,
+      T`Il termine generale è $-\left(\frac14+\alpha\right)\frac1n-\frac1{24n^2}+o\left(\frac1{n^2}\right)$.`,
+      T`Se $\alpha\ne-\frac14$ ha segno costante definitivamente ed è $\sim\frac cn$: diverge. Se $\alpha=-\frac14$ è $\sim-\frac{1}{24n^2}$: converge.`] },
+
+  { id: "12-a3", sec: "12.4", level: 3, tag: "esame", fonte: "Prova scritta 04/07/2023", type: "mc", pool: ["serie"],
+    text: T`Al variare di $\alpha\in\mathbb Z$, la serie $$\sum_{n=1}^{+\infty}n^2\left(1-\cos\frac{\pi}{2n^\alpha}\right)$$`,
+    options: [T`converge se e solo se $\alpha\ge2$`, T`converge se e solo se $\alpha\ge1$`, T`converge se e solo se $\alpha>\frac32$, cioè mai per $\alpha$ intero`, T`diverge per ogni $\alpha$`],
+    correct: 0,
+    solution: [T`Se $\alpha\ge1$: $\frac{\pi}{2n^\alpha}\to0$ e il termine è $\sim n^2\cdot\dfrac{\pi^2}{8n^{2\alpha}}=\dfrac{\pi^2}{8n^{2\alpha-2}}$: converge se e solo se $2\alpha-2>1$, cioè $\alpha>\frac32$; tra gli interi, $\alpha\ge2$.`,
+      T`Se $\alpha\le0$ il termine generale non tende a $0$ (per $\alpha=0$ vale $n^2$; per $\alpha<0$ l'argomento $\frac\pi2n^{|\alpha|}$ è un multiplo di $\frac\pi2$ e il fattore $1-\cos$ vale $1$ o $2$ infinite volte): diverge.`] },
+
+  { id: "12-a4", sec: "12.4", level: 3, tag: "esame", fonte: "Prova scritta 15/05/2023", type: "interval", pool: ["serie"],
+    text: T`Determinare i valori di $\alpha\in\mathbb R$ per cui converge $$\sum_{n=1}^{+\infty}\left(\sqrt{n+2}-\sqrt n\right)\left(e^{\frac1{n^\alpha}}-1\right).$$`,
+    answer: "]1/2,+inf[",
+    solution: [T`Termini positivi. $\sqrt{n+2}-\sqrt n=\dfrac2{\sqrt{n+2}+\sqrt n}\sim\dfrac1{\sqrt n}$.`,
+      T`Se $\alpha>0$: $e^{1/n^\alpha}-1\sim\frac1{n^\alpha}$, il termine è $\sim\dfrac1{n^{\alpha+1/2}}$: converge se $\alpha+\frac12>1$.`,
+      T`Se $\alpha=0$ il termine è $\sim\frac{e-1}{\sqrt n}$; se $\alpha<0$ il secondo fattore tende a $+\infty$: diverge.`,
+      T`Converge (anche assolutamente) per $\alpha>\frac12$.`] },
+
+  { id: "12-a5", sec: "12.4", level: 3, tag: "esame", fonte: "Prova scritta 15/05/2023 (fila B)", type: "interval", pool: ["serie"],
+    text: T`Determinare i valori di $\alpha\in\mathbb R$ per cui converge $$\sum_{n=1}^{+\infty}\left(\sqrt{n^2+n}-n\right)\log\left(1+\frac1{n^\alpha}\right).$$`,
+    answer: "]1,+inf[",
+    solution: [T`$\sqrt{n^2+n}-n=\dfrac{n}{\sqrt{n^2+n}+n}\to\frac12$.`,
+      T`Se $\alpha>0$: $\log(1+n^{-\alpha})\sim n^{-\alpha}$, termine $\sim\dfrac1{2n^\alpha}$: converge se e solo se $\alpha>1$.`,
+      T`Se $\alpha\le0$: $\log(1+n^{-\alpha})\ge\log2$, il termine non tende a $0$: diverge.`] },
+
+  { id: "12-a6", sec: "12.4", level: 3, tag: "esame", fonte: "Prova scritta 07/09/2021", type: "mc", pool: ["serie"],
+    text: T`La serie $$\sum_{n=3}^{+\infty}\log\left(\frac{1}{2-\sqrt[n]4}\right)$$`,
+    options: CARATTERE, correct: 1, noShuffle: true,
+    solution: [T`$\sqrt[n]4=e^{\frac{\log4}n}=1+\frac{\log4}n+o\left(\frac1n\right)$, quindi $2-\sqrt[n]4=1-\frac{\log4}n+o\left(\frac1n\right)$.`,
+      T`$\log\dfrac1{2-\sqrt[n]4}=-\log\left(1-\frac{\log4}n+o\left(\frac1n\right)\right)\sim\dfrac{\log4}n$: termini positivi, diverge.`] },
+
+  { id: "12-a7", sec: "12.4", level: 3, tag: "esame", fonte: "Prova scritta 07/09/2021", type: "mc", pool: ["serie"],
+    text: T`La serie $$\sum_{n=1}^{+\infty}\left(\frac{n^2+3n}{n^2+n-1}\right)^{\frac{n^3+1}{n-3}}$$ (con $n\ne3$)`,
+    options: CARATTERE, correct: 1, noShuffle: true,
+    solution: [T`La base è $1+\dfrac{2n+1}{n^2+n-1}>1$ e l'esponente è $\sim n^2\to+\infty$.`,
+      T`Il logaritmo del termine è $\sim n^2\cdot\frac2n=2n\to+\infty$: il termine generale non è infinitesimo, la serie diverge.`] },
+
+  { id: "12-a8", sec: "12.4", level: 3, tag: "esame", fonte: "Prova scritta 16/12/2021", type: "mc", pool: ["serie"],
+    text: T`La serie $$\sum_{n=1}^{+\infty}\frac{1-\sqrt n\sin\frac1{\sqrt n}}{e^{1/\sqrt[4]n}-1}$$`,
+    options: CARATTERE, correct: 1, noShuffle: true,
+    solution: [T`Con $t=\frac1{\sqrt n}$: $1-\dfrac{\sin t}t=\dfrac{t^2}6+o(t^2)=\dfrac1{6n}+o\left(\frac1n\right)$.`,
+      T`$e^{1/\sqrt[4]n}-1\sim\dfrac1{n^{1/4}}$. Il termine è $\sim\dfrac{1}{6n^{3/4}}$, positivo: diverge.`] },
+
+  { id: "12-a9", sec: "12.4", level: 3, tag: "esame", fonte: "Prova scritta 16/12/2021", type: "mc", pool: ["serie"],
+    text: T`La serie $$\sum_{n=1}^{+\infty}\frac{2^{\sqrt n}\,n!}{(n+1)^n}$$`,
+    options: CARATTERE, correct: 0, noShuffle: true,
+    hints: [T`Criterio della radice: $\sqrt[n]{2^{\sqrt n}}=2^{1/\sqrt n}\to1$.`],
+    solution: [T`$\sqrt[n]{a_n}=2^{1/\sqrt n}\cdot\dfrac{\sqrt[n]{n!}}{n+1}$.`, T`$2^{1/\sqrt n}\to1$ e $\dfrac{\sqrt[n]{n!}}{n}\to\frac1e$ (criterio rapporto–radice), quindi $\sqrt[n]{a_n}\to\frac1e<1$: converge.`] },
+
+  { id: "12-a10", sec: "12.2", level: 3, type: "interval", pool: ["serie"],
+    text: T`Determinare i valori di $\alpha>0$ per cui converge $\displaystyle\sum_{n=1}^{+\infty}\left(\sqrt[n]n-1\right)^\alpha$.`,
+    answer: "]1,+inf[",
+    solution: [T`$\sqrt[n]n-1=e^{\frac{\log n}n}-1\sim\dfrac{\log n}n$.`, T`Il termine è $\sim\dfrac{\log^\alpha n}{n^\alpha}$: converge se e solo se $\alpha>1$ (per $\alpha\le1$ si ha $\frac{\log^\alpha n}{n^\alpha}\ge\frac1n$ definitivamente).`] },
+
+  { id: "12-a11", sec: "12.3", level: 3, type: "mc", pool: ["serie"],
+    text: T`La serie $\displaystyle\sum_{n=1}^{+\infty}(-1)^n\,n\left(e^{1/n}-1-\frac1n\right)$`,
+    options: ALT, correct: 1, noShuffle: true,
+    solution: [T`$b_n=n\left(e^{1/n}-1-\frac1n\right)=\dfrac{1}{2n}+o\left(\frac1n\right)>0$: niente convergenza assoluta.`,
+      T`$b_n=g\left(\frac1n\right)$ con $g(t)=\dfrac{e^t-1-t}{t}=\frac t2+\frac{t^2}6+\dots$, crescente per $t>0$ (serie di potenze a coefficienti positivi): $b_n$ è decrescente e infinitesima.`,
+      T`Per Leibniz la serie converge semplicemente.`] }
 ]);

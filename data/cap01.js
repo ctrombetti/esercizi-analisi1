@@ -100,5 +100,45 @@ capitolo(1, [
     text: T`Risolvere la disequazione $\dfrac{x^2-1}{x-3}\ge0$.`,
     answer: "[-1,1] U ]3,+inf[",
     solution: [T`Numeratore $\ge0$ per $x\le-1$ o $x\ge1$; denominatore $>0$ per $x>3$.`,
-      T`Studio del segno: positivo su $[-1,1]$ e su $]3,+\infty[$ (il punto $x=3$ è escluso).`] }
+      T`Studio del segno: positivo su $[-1,1]$ e su $]3,+\infty[$ (il punto $x=3$ è escluso).`] },
+
+  { id: "1-a1", sec: "1.1", level: 3, type: "multi",
+    text: T`Sia $A=\left\{\dfrac{n^2+1}{2n^2-n}:\ n\in\mathbb N,\ n\ge1\right\}$.`,
+    parts: [
+      { type: "num", text: T`$\sup A=$`, answer: "2" },
+      { type: "num", text: T`$\inf A=$`, answer: "1/2" },
+      { type: "mc", text: T`Quale affermazione è corretta?`, options: [T`$A$ ha massimo ma non minimo`, T`$A$ ha minimo ma non massimo`, T`$A$ ha sia massimo sia minimo`, T`$A$ non ha né massimo né minimo`], correct: 0, noShuffle: true }],
+    hints: [T`Calcola $a_n-\frac12$: che segno ha?`],
+    solution: [T`$a_n-\dfrac12=\dfrac{2n^2+2-2n^2+n}{2(2n^2-n)}=\dfrac{n+2}{2n(2n-1)}>0$: ogni elemento è maggiore di $\frac12$.`,
+      T`Poiché $\dfrac{n+2}{2n(2n-1)}\to0$, per ogni $\varepsilon>0$ esiste $n$ con $a_n<\frac12+\varepsilon$: $\inf A=\frac12$, non assunto.`,
+      T`$a_1=2$, $a_2=\frac56$, e $a_n-\frac12$ decresce: il massimo è $a_1=2$. Dunque $\sup A=\max A=2$.`] },
+
+  { id: "1-a2", sec: "1.1", level: 3, type: "multi",
+    text: T`Sia $E=\left\{2^{-n}+3^{-m}:\ n,m\in\mathbb N,\ n,m\ge1\right\}$.`,
+    parts: [
+      { type: "num", text: T`$\sup E=$`, answer: "5/6" },
+      { type: "num", text: T`$\inf E=$`, answer: "0" },
+      { type: "mc", text: T`L'estremo inferiore appartiene a $E$?`, options: ["sì", "no"], correct: 1, noShuffle: true }],
+    solution: [T`Entrambi i termini decrescono in $n$ e in $m$: il valore più grande si ha per $n=m=1$, cioè $\frac12+\frac13=\frac56=\max E$.`,
+      T`Ogni elemento è $>0$; scegliendo $n=m$ grande, $2^{-n}+3^{-n}<2\cdot2^{-n}\to0$. Quindi $\inf E=0$, che non è assunto.`] },
+
+  { id: "1-a3", sec: "1.2", level: 3, type: "mc",
+    text: T`Per ogni $n\ge1$, la somma $\displaystyle\sum_{k=1}^n k^3$ vale:`,
+    options: [T`$\left(\dfrac{n(n+1)}2\right)^2$`, T`$\dfrac{n(n+1)(2n+1)}6$`, T`$\dfrac{n^4}4$`, T`$\dfrac{n^2(n+1)}{2}$`],
+    correct: 0,
+    solution: [T`Passo base: $n=1$, $1=\left(\frac{1\cdot2}2\right)^2$.`,
+      T`Passo induttivo: $\left(\dfrac{n(n+1)}2\right)^2+(n+1)^3=(n+1)^2\left(\dfrac{n^2}4+n+1\right)=(n+1)^2\dfrac{(n+2)^2}{4}$, che è la formula per $n+1$.`] },
+
+  { id: "1-a4", sec: "1.3", level: 3, type: "interval",
+    text: T`Risolvere la disequazione $|x-1|+|x+2|<5$.`,
+    answer: "]-3,2[",
+    solution: [T`Per $x\ge1$: $2x+1<5\iff x<2$, quindi $1\le x<2$.`, T`Per $-2\le x<1$: $(1-x)+(x+2)=3<5$, sempre vera.`,
+      T`Per $x<-2$: $-2x-1<5\iff x>-3$.`, T`Soluzione: $]-3,2[$. (Geometricamente: i punti la cui somma delle distanze da $1$ e da $-2$ è minore di $5$.)`] },
+
+  { id: "1-a5", sec: "1.3", level: 3, type: "interval",
+    text: T`Risolvere la disequazione $\log_{1/2}(x^2-x)\ge-1$.`,
+    answer: "[-1,0[ U ]1,2]",
+    solution: [T`Esistenza: $x^2-x>0\iff x<0$ oppure $x>1$.`,
+      T`$-1=\log_{1/2}2$ e $\log_{1/2}$ è decrescente: $x^2-x\le2\iff -1\le x\le2$.`,
+      T`Intersecando: $[-1,0[\,\cup\,]1,2]$.`] }
 ]);

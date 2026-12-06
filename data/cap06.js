@@ -107,5 +107,40 @@ capitolo(6, [
     text: T`Calcolare $\displaystyle\lim_{x\to0^+}\left(\frac1x-\frac1{\sin x}\right)$.`,
     answer: "0",
     solution: [T`$\dfrac1x-\dfrac1{\sin x}=\dfrac{\sin x-x}{x\sin x}$, forma $\frac00$.`,
-      T`De L'Hôpital: $\dfrac{\cos x-1}{\sin x+x\cos x}$, ancora $\frac00$; di nuovo: $\dfrac{-\sin x}{2\cos x-x\sin x}\to\dfrac02=0$.`] }
+      T`De L'Hôpital: $\dfrac{\cos x-1}{\sin x+x\cos x}$, ancora $\frac00$; di nuovo: $\dfrac{-\sin x}{2\cos x-x\sin x}\to\dfrac02=0$.`] },
+
+  { id: "6-a1", sec: "6.1", level: 3, type: "expr", domain: [0.3, 2.8],
+    text: T`Calcolare la derivata di $f(x)=(\sin x)^{\cos x}$ per $0<x<\pi$.`,
+    answer: "sin(x)^cos(x)*(-sin(x)*log(sin(x))+cos(x)^2/sin(x))", label: T`$f'(x)=$`,
+    solution: [T`$f(x)=e^{\cos x\log\sin x}$.`, T`$f'(x)=(\sin x)^{\cos x}\left(-\sin x\log\sin x+\cos x\cdot\dfrac{\cos x}{\sin x}\right)$.`] },
+
+  { id: "6-a2", sec: "6.2", level: 3, type: "multi",
+    text: T`Sia $f(x)=x^2\sin\frac1x$ per $x\ne0$, $f(0)=0$.`,
+    parts: [
+      { type: "num", text: T`$f'(0)=$`, answer: "0" },
+      { type: "mc", text: T`La funzione $f'$ in $0$ è:`, options: [T`discontinua: $\lim_{x\to0}f'(x)$ non esiste`, T`continua`, T`non definita`, T`discontinua con salto`], correct: 0 }],
+    solution: [T`$\dfrac{f(h)-f(0)}{h}=h\sin\frac1h\to0$: $f'(0)=0$.`,
+      T`Per $x\ne0$: $f'(x)=2x\sin\frac1x-\cos\frac1x$. Il primo termine tende a $0$, il secondo non ha limite: $f'$ esiste ovunque ma non è continua in $0$.`] },
+
+  { id: "6-a3", sec: "6.2", level: 3, type: "tuple",
+    text: T`Determinare $a,b\in\mathbb R$ in modo che sia derivabile in $\mathbb R$ la funzione $$f(x)=\begin{cases}e^{2x} & x\le0\\ ax+b & x>0\end{cases}$$ (scrivi: $a,\ b$).`,
+    answer: ["2", "1"],
+    solution: [T`Continuità in $0$: $\lim_{x\to0^+}(ax+b)=b$ deve valere $f(0)=1$, quindi $b=1$.`,
+      T`Derivabilità: $f'_-(0)=2e^0=2$, $f'_+(0)=a$. Serve $a=2$.`] },
+
+  { id: "6-a4", sec: "6.3", level: 3, type: "num",
+    text: T`Determinare il valore massimo di $f(x)=x^{1/x}$ su $]0,+\infty[$.`,
+    answer: "e^(1/e)",
+    solution: [T`$f(x)=e^{\frac{\log x}x}$ ha la stessa monotonia di $\frac{\log x}x$, che ha massimo in $x=e$.`, T`Il massimo è $f(e)=e^{1/e}$.`] },
+
+  { id: "6-a5", sec: "6.3", level: 3, type: "num",
+    text: T`Quante soluzioni reali ha l'equazione $x^4-4x+1=0$?`,
+    answer: "2",
+    solution: [T`$f(x)=x^4-4x+1$, $f'(x)=4(x^3-1)$: decresce su $]-\infty,1]$, cresce su $[1,+\infty[$.`, T`$f(1)=-2<0$ e $f\to+\infty$ per $x\to\pm\infty$: esattamente $2$ soluzioni.`] },
+
+  { id: "6-a6", sec: "6.4", level: 3, type: "num", pool: ["hopital"],
+    text: T`Calcolare $\displaystyle\lim_{x\to0}\left(\frac1{x^2}-\frac{1}{\sin^2x}\right)$.`,
+    answer: "-1/3",
+    solution: [T`$\dfrac1{x^2}-\dfrac1{\sin^2x}=\dfrac{\sin^2x-x^2}{x^2\sin^2x}$, con denominatore $\sim x^4$.`,
+      T`$\sin^2x=x^2-\frac{x^4}3+o(x^4)$: il numeratore è $-\frac{x^4}3+o(x^4)$.`, T`Il limite è $-\frac13$ (con de L'Hôpital servono quattro derivazioni: qui Taylor è più rapido).`] }
 ]);

@@ -98,5 +98,55 @@ capitolo(2, [
     answer: "[-sqrt(2),1[",
     solution: [T`Il denominatore non si annulla mai ($\Delta=1-28<0$). Radice: $|x|\le\sqrt2$.`,
       T`Logaritmo: $\left(\frac12\right)^x>\left(\frac12\right)^{\sqrt{2-x^2}}$; la base è $<1$, quindi $x<\sqrt{2-x^2}$.`,
-      T`Se $x<0$ è vera. Se $x\ge0$: $x^2<2-x^2\iff x<1$.`, T`Insieme di definizione: $[-\sqrt2,1[$.`] }
+      T`Se $x<0$ è vera. Se $x\ge0$: $x^2<2-x^2\iff x<1$.`, T`Insieme di definizione: $[-\sqrt2,1[$.`] },
+
+  { id: "2-a1", sec: "2.2", level: 3, type: "interval", pool: ["dominio"],
+    text: T`Determinare l'insieme di definizione di $f(x)=\sqrt{\log_{1/3}\dfrac{x+1}{x-2}}$.`,
+    answer: "]-inf,-1[",
+    solution: [T`Logaritmo: $\dfrac{x+1}{x-2}>0\iff x<-1$ oppure $x>2$.`,
+      T`Radice: $\log_{1/3}\dfrac{x+1}{x-2}\ge0\iff\dfrac{x+1}{x-2}\le1$ (base minore di $1$).`,
+      T`$\dfrac{x+1}{x-2}-1=\dfrac{3}{x-2}\le0\iff x<2$.`, T`Intersecando: $x<-1$.`] },
+
+  { id: "2-a2", sec: "2.2", level: 3, type: "interval", pool: ["dominio"],
+    text: T`Determinare l'insieme di definizione di $f(x)=\dfrac{1}{\sqrt{e^{2x}-3e^x+2}}$.`,
+    answer: "]-inf,0[ U ]log(2),+inf[",
+    solution: [T`Serve $e^{2x}-3e^x+2>0$. Con $t=e^x>0$: $t^2-3t+2=(t-1)(t-2)>0\iff t<1$ oppure $t>2$.`,
+      T`Quindi $x<0$ oppure $x>\log2$.`] },
+
+  { id: "2-a3", sec: "2.3", level: 3, tag: "esame", fonte: "Prova scritta 04/07/2023", type: "interval", pool: ["dominio"],
+    text: T`Determinare l'insieme di definizione di $$f(x)=\left(\log\left(x^2+x+3\right)\right)^{\sqrt{\frac{x-1}{x+2}}}.$$`,
+    answer: "]-inf,-2[ U [1,+inf[",
+    solution: [T`Base: $\log(x^2+x+3)>0\iff x^2+x+2>0$, sempre vero ($\Delta<0$).`,
+      T`Esponente: $\dfrac{x-1}{x+2}\ge0\iff x<-2$ oppure $x\ge1$.`] },
+
+  { id: "2-a4", sec: "2.3", level: 3, tag: "esame", fonte: "Prova scritta 16/12/2021", type: "interval", pool: ["dominio"],
+    text: T`Determinare l'insieme di definizione di $$f(x)=\sqrt{\arcsin\left(\log_2\left(|x+1|-3\right)\right)}.$$`,
+    answer: "[-6,-5] U [3,4]",
+    solution: [T`Serve $0\le\arcsin(\cdot)$, cioè $0\le\log_2(|x+1|-3)\le1$ (la condizione $\le1$ viene dall'arcoseno).`,
+      T`Quindi $1\le|x+1|-3\le2$, cioè $4\le|x+1|\le5$.`,
+      T`$x+1\in[-5,-4]\cup[4,5]$, ossia $x\in[-6,-5]\cup[3,4]$.`] },
+
+  { id: "2-a5", sec: "2.3", level: 3, tag: "esame", fonte: "Prova scritta 15/05/2023 (fila B)", type: "interval", pool: ["dominio"],
+    text: T`Determinare l'insieme di definizione di $$f(x)=\frac{\arccos\left(\left|\log_{\frac\pi4}(x-2)\right|\right)+\sqrt{x^2-8}}{\sqrt{\sqrt{e^x-1}+3}}.$$`,
+    answer: "[2*sqrt(2), 2+4/pi]",
+    hints: [T`La base $\frac\pi4$ è minore di $1$.`],
+    solution: [T`Denominatore: $e^x-1\ge0\iff x\ge0$ (e poi il radicando esterno è $\ge3>0$).`,
+      T`Arcocoseno: $\left|\log_{\pi/4}(x-2)\right|\le1\iff -1\le\log_{\pi/4}(x-2)\le1$. Con base $<1$: $\frac\pi4\le x-2\le\frac4\pi$, cioè $2+\frac\pi4\le x\le2+\frac4\pi$.`,
+      T`Radice: $x^2\ge8$, cioè $|x|\ge2\sqrt2\approx2.83$; e $2+\frac\pi4\approx2.79<2\sqrt2$.`,
+      T`Insieme di definizione: $\left[2\sqrt2,\ 2+\frac4\pi\right]$.`] },
+
+  { id: "2-a6", sec: "2.3", level: 3, tag: "esame", fonte: "Prova scritta 12/06/2023", type: "interval",
+    text: T`Determinare, nell'intervallo $[0,2\pi]$, l'insieme di definizione di $$f(x)=\arccos\left(\frac2\pi\arctan\sqrt{\frac{2\sin x-1}{2\cos x+1}}\right).$$`,
+    answer: "[pi/6, 2pi/3[ U [5pi/6, 4pi/3[",
+    solution: [T`L'argomento dell'arcocoseno sta sempre in $[0,1[$: basta che la radice sia definita, cioè $\dfrac{2\sin x-1}{2\cos x+1}\ge0$.`,
+      T`Su $[0,2\pi]$: $\sin x\ge\frac12$ su $\left[\frac\pi6,\frac{5\pi}6\right]$; $\ \cos x>-\frac12$ su $\left[0,\frac{2\pi}3\right[\cup\left]\frac{4\pi}3,2\pi\right]$.`,
+      T`Numeratore $\ge0$ e denominatore $>0$: $\left[\frac\pi6,\frac{2\pi}3\right[$. Numeratore $\le0$ e denominatore $<0$: $\left[\frac{5\pi}6,\frac{4\pi}3\right[$.`,
+      T`Insieme di definizione: $\left[\frac\pi6,\frac{2\pi}3\right[\cup\left[\frac{5\pi}6,\frac{4\pi}3\right[$.`] },
+
+  { id: "2-a7", sec: "2.3", level: 3, tag: "esame", fonte: "Prova intercorso 27/01/2025 (fila B)", type: "interval",
+    text: T`Determinare l'insieme di definizione di $$f(x)=\sqrt{\log_{1/2}(x^2-4)-\log_{1/2}(x-2)}+\sqrt{16-x^2}$$ (se è vuoto scrivere «vuoto»).`,
+    answer: "vuoto",
+    solution: [T`Logaritmi: $x>2$. Per $x>2$: $\log_{1/2}(x^2-4)-\log_{1/2}(x-2)=\log_{1/2}(x+2)$.`,
+      T`$\log_{1/2}(x+2)\ge0\iff x+2\le1\iff x\le-1$: incompatibile con $x>2$.`,
+      T`L'insieme di definizione è vuoto. (Confronta con la fila A, dove la base era $e>1$.)`] }
 ]);

@@ -72,5 +72,41 @@ capitolo(5, [
   { id: "5-teo-4", sec: "5.3", level: 2, tag: "teoria", type: "tf", pool: ["teoria"],
     text: T`Una funzione continua su $[a,+\infty[$ che ha limite finito per $x\to+\infty$ è uniformemente continua.`,
     answer: true,
-    solution: [T`Vero. Fissato $\varepsilon>0$, per $x,y$ grandi i valori di $f$ sono vicini al limite (criterio di Cauchy), e sul restante intervallo chiuso e limitato si usa Heine–Cantor.`] }
+    solution: [T`Vero. Fissato $\varepsilon>0$, per $x,y$ grandi i valori di $f$ sono vicini al limite (criterio di Cauchy), e sul restante intervallo chiuso e limitato si usa Heine–Cantor.`] },
+
+  { id: "5-a1", sec: "5.1", level: 3, type: "num",
+    text: T`Determinare $a>0$ in modo che sia continua in $\mathbb R$ la funzione $$f(x)=\begin{cases}\dfrac{1-\cos(ax)}{x^2} & x\ne0\\[2mm] 2 & x=0.\end{cases}$$`,
+    answer: "2",
+    solution: [T`$\displaystyle\lim_{x\to0}\frac{1-\cos ax}{x^2}=\frac{a^2}{2}$.`, T`Continuità in $0$: $\frac{a^2}2=2\iff a=\pm2$; con $a>0$: $a=2$.`] },
+
+  { id: "5-a2", sec: "5.1", level: 3, type: "multi",
+    text: T`Sia $f(x)=\dfrac{x}{1+e^{1/x}}$ per $x\ne0$.`,
+    parts: [
+      { type: "num", text: T`$\displaystyle\lim_{x\to0^-}\frac{f(x)}{x}=$`, answer: "1" },
+      { type: "num", text: T`$\displaystyle\lim_{x\to0}f(x)=$`, answer: "0" },
+      { type: "mc", text: T`Posto $f(0)=0$, la funzione in $0$ è:`, options: [T`continua ma non derivabile (punto angoloso)`, T`derivabile`, T`discontinua`, T`continua con tangente verticale`], correct: 0 }],
+    solution: [T`Per $x\to0^-$: $e^{1/x}\to0$, quindi $\frac{f(x)}{x}=\frac1{1+e^{1/x}}\to1$. Per $x\to0^+$: $e^{1/x}\to+\infty$ e $\frac{f(x)}x\to0$.`,
+      T`In entrambi i casi $f(x)\to0$: con $f(0)=0$ la funzione è continua.`,
+      T`I rapporti incrementali $\frac{f(x)-f(0)}{x}$ tendono a $1$ da sinistra e a $0$ da destra: derivate laterali diverse, punto angoloso.`] },
+
+  { id: "5-a3", sec: "5.2", level: 3, type: "num",
+    text: T`Quante soluzioni reali ha l'equazione $\log x=x-2$?`,
+    answer: "2",
+    solution: [T`Sia $g(x)=x-2-\log x$ su $]0,+\infty[$. $g'(x)=1-\frac1x$: decresce su $]0,1]$, cresce su $[1,+\infty[$.`,
+      T`$g(1)=-1<0$, e $g\to+\infty$ sia per $x\to0^+$ sia per $x\to+\infty$.`,
+      T`Teorema degli zeri su ciascun intervallo di stretta monotonia: esattamente $2$ soluzioni.`] },
+
+  { id: "5-a4", sec: "5.2", level: 3, tag: "teoria", type: "open", pool: ["teoria"],
+    text: T`Sia $f:[0,1]\to[0,1]$ continua. Provare che esiste $c\in[0,1]$ tale che $f(c)=c$ (punto fisso).`,
+    hints: [T`Considera $g(x)=f(x)-x$ e valuta il segno agli estremi.`],
+    solution: [T`$g(x)=f(x)-x$ è continua su $[0,1]$.`,
+      T`$g(0)=f(0)\ge0$ e $g(1)=f(1)-1\le0$, perché $f$ prende valori in $[0,1]$.`,
+      T`Se uno dei due valori è nullo, $c=0$ o $c=1$ va bene. Altrimenti $g(0)>0>g(1)$ e per il teorema degli zeri esiste $c\in\,]0,1[$ con $g(c)=0$.`] },
+
+  { id: "5-a5", sec: "5.3", level: 3, tag: "teoria", type: "mc", pool: ["teoria"],
+    text: T`Quale delle seguenti funzioni è uniformemente continua su $]0,+\infty[$?`,
+    options: [T`$\log(1+x)$`, T`$\sin\frac1x$`, T`$\sin(x^2)$`, T`$\frac1x$`],
+    correct: 0,
+    solution: [T`$\log(1+x)$ ha derivata $\frac1{1+x}\le1$: è lipschitziana, quindi uniformemente continua.`,
+      T`$\sin\frac1x$ e $\frac1x$ non lo sono vicino a $0$ (oscillazione e illimitatezza su un intervallo limitato). $\sin(x^2)$ non lo è all'infinito: con $x_n=\sqrt{n\pi+\pi/2}$, $y_n=\sqrt{n\pi}$ si ha $x_n-y_n\to0$ ma $|\sin x_n^2-\sin y_n^2|=1$.`] }
 ]);

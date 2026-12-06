@@ -98,5 +98,42 @@ capitolo(4, [
     text: T`Se $f(x)\sim g(x)$ per $x\to x_0$, allora $f(x)-g(x)\to0$ per $x\to x_0$.`,
     answer: false,
     solution: [T`Falso: $f\sim g$ significa $f/g\to1$. Ad esempio $x^2+x\sim x^2$ per $x\to+\infty$, ma la differenza è $x\to+\infty$.`,
-      T`Per lo stesso motivo non si possono sostituire gli asintotici dentro somme e differenze: lì servono gli sviluppi di Taylor.`] }
+      T`Per lo stesso motivo non si possono sostituire gli asintotici dentro somme e differenze: lì servono gli sviluppi di Taylor.`] },
+
+  { id: "4-a1", sec: "4.1", level: 3, type: "num", pool: ["limf"],
+    text: T`Calcolare $\displaystyle\lim_{x\to0}\left(\cos x\right)^{1/x^2}$.`,
+    answer: "e^(-1/2)",
+    solution: [T`$(\cos x)^{1/x^2}=\exp\left(\dfrac{\log\cos x}{x^2}\right)$ e $\log\cos x\sim\cos x-1\sim-\frac{x^2}2$.`, T`Il limite è $e^{-1/2}$.`] },
+
+  { id: "4-a2", sec: "4.1", level: 3, type: "num", pool: ["limf"],
+    text: T`Calcolare $\displaystyle\lim_{x\to0}\frac{(1+x)^{1/x}-e}{x}$.`,
+    answer: "-e/2",
+    solution: [T`$(1+x)^{1/x}=e^{\frac{\log(1+x)}x}=e^{1-\frac x2+o(x)}=e\left(1-\frac x2+o(x)\right)$.`, T`Quindi il rapporto tende a $-\frac e2$.`] },
+
+  { id: "4-a3", sec: "4.2", level: 3, type: "num", pool: ["limf"],
+    text: T`Calcolare $\displaystyle\lim_{x\to+\infty}x^2\left(e^{1/x}-e^{1/(x+1)}\right)$.`,
+    answer: "1",
+    hints: [T`$e^a-e^b=e^b\left(e^{a-b}-1\right)$.`],
+    solution: [T`$e^{1/x}-e^{1/(x+1)}=e^{1/(x+1)}\left(e^{\frac1x-\frac1{x+1}}-1\right)$ e $\frac1x-\frac1{x+1}=\frac1{x(x+1)}\to0$.`,
+      T`Quindi l'espressione è $\sim x^2\cdot1\cdot\dfrac1{x(x+1)}\to1$.`] },
+
+  { id: "4-a4", sec: "4.2", level: 3, tag: "esame", fonte: "Prova scritta 16/12/2021", type: "num", pool: ["limf"],
+    text: T`Calcolare $$\lim_{x\to+\infty}\left(e^{\frac1x}\sqrt{x^2+x}-\sqrt{x^2\cos\tfrac1x}\right).$$`,
+    answer: "3/2",
+    solution: [T`$e^{1/x}=1+\frac1x+O\left(\frac1{x^2}\right)$, $\sqrt{x^2+x}=x\sqrt{1+\frac1x}=x\left(1+\frac1{2x}+O\left(\frac1{x^2}\right)\right)$: il prodotto è $x+\frac32+O\left(\frac1x\right)$.`,
+      T`$\sqrt{x^2\cos\frac1x}=x\sqrt{1-\frac1{2x^2}+o\left(\frac1{x^2}\right)}=x+O\left(\frac1x\right)$.`, T`La differenza tende a $\frac32$.`] },
+
+  { id: "4-a5", sec: "4.2", level: 3, tag: "esame", fonte: "Prova scritta 16/12/2021", type: "num", pool: ["limf"],
+    text: T`Calcolare $$\lim_{x\to0^+}\frac{\sqrt{e^x-\cos x}-\sqrt{x+\sin x}}{\sqrt x}.$$`,
+    answer: "1-sqrt(2)",
+    solution: [T`$e^x-\cos x=x+o(x)$, quindi $\sqrt{e^x-\cos x}=\sqrt x\sqrt{1+o(1)}$.`, T`$x+\sin x=2x+o(x)$, quindi $\sqrt{x+\sin x}=\sqrt{2x}\sqrt{1+o(1)}$.`,
+      T`Dividendo per $\sqrt x$: il limite è $1-\sqrt2$.`] },
+
+  { id: "4-a6", sec: "4.1", level: 3, tag: "esame", fonte: "Prova intercorso 27/01/2025", type: "num",
+    text: T`Calcolare $$\lim_{x\to\frac\pi2}\left(\tan x\right)^{\frac23}\left(1-\frac{e}{e^{\frac2\pi x+(\cos x)^{\frac23}}}\right).$$`,
+    answer: "1",
+    hints: [T`Poni $x=\frac\pi2+h$, $h\to0$: allora $\cos x=-\sin h$ e $\tan x=-\frac{\cos h}{\sin h}$.`],
+    solution: [T`Con $x=\frac\pi2+h$: $\frac2\pi x=1+\frac{2h}\pi$, quindi $1-\dfrac{e}{e^{\frac2\pi x+(\cos x)^{2/3}}}=1-e^{-u}$ con $u=\frac{2h}\pi+(\sin^2h)^{1/3}\to0$.`,
+      T`$1-e^{-u}\sim u$ e $u=|h|^{2/3}(1+o(1))$, perché $\frac{2h}{\pi}=o(|h|^{2/3})$.`,
+      T`$(\tan x)^{2/3}=(\tan^2x)^{1/3}\sim|h|^{-2/3}$.`, T`Il prodotto tende a $1$.`] }
 ]);

@@ -91,5 +91,48 @@ capitolo(10, [
     hints: [T`Poni $u=\log\dfrac{1+e^{-x}}{\sqrt6}$ e guarda bene i nuovi estremi.`],
     solution: [T`Con $u=\log\dfrac{1+e^{-x}}{\sqrt6}$: $du=-\dfrac{e^{-x}}{1+e^{-x}}\,dx$.`,
       T`Estremi: $x=-\log2\Rightarrow u=\log\frac{3}{\sqrt6}=\log\frac{\sqrt6}2$; $\ x=0\Rightarrow u=\log\frac2{\sqrt6}=-\log\frac{\sqrt6}2$.`,
-      T`L'integrale diventa $\displaystyle\int_{-a}^{a}\arctan u\,du$ con $a=\log\frac{\sqrt6}2$: è l'integrale di una funzione dispari su un intervallo simmetrico, quindi vale $0$.`] }
+      T`L'integrale diventa $\displaystyle\int_{-a}^{a}\arctan u\,du$ con $a=\log\frac{\sqrt6}2$: è l'integrale di una funzione dispari su un intervallo simmetrico, quindi vale $0$.`] },
+
+  { id: "10-a1", sec: "10.3", level: 3, tag: "esame", fonte: "Prova scritta 07/09/2021", type: "num", pool: ["intdef"],
+    text: T`Calcolare l'area del rettangoloide di base $\left[0,\frac\pi2\right]$ relativo alla funzione $$f(x)=\frac{\cos x}{\sin^3x+1}.$$`,
+    answer: "log(2)/3+pi*sqrt(3)/9",
+    solution: [T`$f\ge0$ su $\left[0,\frac\pi2\right]$. Con $u=\sin x$: $\displaystyle\int_0^1\frac{du}{1+u^3}$.`,
+      T`$1+u^3=(1+u)(u^2-u+1)$ e $\dfrac1{1+u^3}=\dfrac{1/3}{1+u}+\dfrac{-\frac13u+\frac23}{u^2-u+1}$.`,
+      T`$\displaystyle\int\frac{-\frac13u+\frac23}{u^2-u+1}du=-\frac16\log(u^2-u+1)+\frac12\int\frac{du}{(u-\frac12)^2+\frac34}=-\frac16\log(u^2-u+1)+\frac{1}{\sqrt3}\arctan\frac{2u-1}{\sqrt3}$.`,
+      T`Tra $0$ e $1$: $\frac13\log2+\frac1{\sqrt3}\left(\frac\pi6+\frac\pi6\right)=\dfrac{\log2}3+\dfrac{\pi}{3\sqrt3}\approx0.8356$.`] },
+
+  { id: "10-a2", sec: "10.1", level: 3, type: "num", pool: ["intdef"],
+    text: T`Calcolare $\displaystyle\int_0^{\log2}\sqrt{e^x-1}\,dx$.`,
+    answer: "2-pi/2",
+    solution: [T`Con $t=\sqrt{e^x-1}$: $e^x=1+t^2$, $dx=\dfrac{2t}{1+t^2}dt$; gli estremi diventano $0$ e $1$.`,
+      T`$\displaystyle\int_0^1\frac{2t^2}{1+t^2}dt=2\int_0^1\left(1-\frac1{1+t^2}\right)dt=2\left(1-\frac\pi4\right)=2-\frac\pi2$.`] },
+
+  { id: "10-a3", sec: "10.1", level: 3, type: "num", pool: ["intdef"],
+    text: T`Calcolare $\displaystyle\int_1^e\log^2x\,dx$.`,
+    answer: "e-2",
+    solution: [T`Per parti: $\displaystyle\int\log^2x\,dx=x\log^2x-2\int\log x\,dx=x\log^2x-2(x\log x-x)$.`, T`Tra $1$ ed $e$: $(e-2e+2e)-(0-0+2)=e-2$.`] },
+
+  { id: "10-a4", sec: "10.2", level: 3, tag: "esame", fonte: "Prova scritta 16/12/2021", type: "num",
+    text: T`Calcolare $$\lim_{x\to0^+}\sin x\int_x^1\frac{dt}{(e^t-1)^2}.$$`,
+    answer: "1",
+    hints: [T`Scrivi il prodotto come $\dfrac{\int_x^1\frac{dt}{(e^t-1)^2}}{1/\sin x}$ e usa de L'Hôpital con il teorema fondamentale.`],
+    solution: [T`Per $x\to0^+$ l'integrale diverge a $+\infty$ (l'integranda è $\sim\frac1{t^2}$): forma $0\cdot\infty$.`,
+      T`Scritto come $\dfrac{F(x)}{1/\sin x}$ con $F(x)=\int_x^1\frac{dt}{(e^t-1)^2}$, $F'(x)=-\dfrac1{(e^x-1)^2}$ e $\left(\dfrac1{\sin x}\right)'=-\dfrac{\cos x}{\sin^2x}$.`,
+      T`Il rapporto delle derivate è $\dfrac{\sin^2x}{\cos x\,(e^x-1)^2}\to1$. Per de L'Hôpital il limite è $1$.`] },
+
+  { id: "10-a5", sec: "10.2", level: 3, tag: "esame", fonte: "Prova scritta 07/09/2021", type: "multi",
+    text: T`Sapendo che $\displaystyle\int_{-\infty}^{+\infty}e^{-t^2}dt=\sqrt\pi$, si consideri $F(x)=\displaystyle\int_0^xe^{-t^2}dt$.`,
+    parts: [
+      { type: "num", text: T`$\displaystyle\lim_{x\to+\infty}F(x)=$`, answer: "sqrt(pi)/2" },
+      { type: "num", text: T`Ascissa del punto di flesso di $F$:`, answer: "0" },
+      { type: "mc", text: T`$F$ è:`, options: ["dispari e strettamente crescente", "pari", "dispari e decrescente", "né pari né dispari"], correct: 0, noShuffle: true }],
+    solution: [T`$F'(x)=e^{-x^2}>0$: $F$ è strettamente crescente. L'integranda è pari, quindi $F$ è dispari.`,
+      T`Per simmetria $\int_0^{+\infty}e^{-t^2}dt=\frac{\sqrt\pi}2$: asintoti orizzontali $y=\pm\frac{\sqrt\pi}2$.`,
+      T`$F''(x)=-2xe^{-x^2}$: convessa per $x<0$, concava per $x>0$, flesso nell'origine.`],
+    plot: { f: "sqrt(pi)/2*erf(x)", x: [-3, 3], y: [-1.2, 1.2], asy: [{ y: "sqrt(pi)/2" }, { y: "-sqrt(pi)/2" }], points: [[0, 0]], caption: T`Grafico di $F(x)=\int_0^xe^{-t^2}dt$.` } },
+
+  { id: "10-a6", sec: "10.2", level: 3, type: "num",
+    text: T`Sia $F(x)=\displaystyle\int_0^{x}\frac{\sin t}{t}\,dt$. Calcolare $\displaystyle\lim_{x\to0}\frac{F(x)-x}{x^3}$.`,
+    answer: "-1/18",
+    solution: [T`$\dfrac{\sin t}t=1-\dfrac{t^2}6+o(t^2)$, quindi integrando $F(x)=x-\dfrac{x^3}{18}+o(x^3)$.`, T`Il limite è $-\frac1{18}$.`] }
 ]);

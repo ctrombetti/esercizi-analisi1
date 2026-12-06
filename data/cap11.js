@@ -73,5 +73,40 @@ capitolo(11, [
   { id: "11-11", sec: "11.2", level: 3, type: "interval", pool: ["improprio"],
     text: T`Determinare i valori di $\alpha>0$ per cui converge $\displaystyle\int_0^{1}\frac{1-\cos x}{x^\alpha}\,dx$.`,
     answer: "]0,3[",
-    solution: [T`Per $x\to0^+$: $1-\cos x\sim\frac{x^2}2$, quindi l'integranda è $\sim\dfrac{1}{2x^{\alpha-2}}$.`, T`Converge se e solo se $\alpha-2<1$, cioè $\alpha<3$.`] }
+    solution: [T`Per $x\to0^+$: $1-\cos x\sim\frac{x^2}2$, quindi l'integranda è $\sim\dfrac{1}{2x^{\alpha-2}}$.`, T`Converge se e solo se $\alpha-2<1$, cioè $\alpha<3$.`] },
+
+  { id: "11-a1", sec: "11.1", level: 3, type: "num", pool: ["improprio"],
+    text: T`Calcolare $\displaystyle\int_0^{+\infty}\frac{dx}{(1+x)(1+x^2)}$.`,
+    answer: "pi/4",
+    solution: [T`$\dfrac1{(1+x)(1+x^2)}=\dfrac{1/2}{1+x}+\dfrac{-\frac12x+\frac12}{1+x^2}$.`,
+      T`Primitiva: $\frac12\log(1+x)-\frac14\log(1+x^2)+\frac12\arctan x=\frac12\log\dfrac{1+x}{\sqrt{1+x^2}}+\frac12\arctan x$.`,
+      T`Per $x\to+\infty$ il logaritmo tende a $0$ e l'arcotangente a $\frac\pi2$; in $0$ vale $0$. Risultato: $\frac\pi4$.`] },
+
+  { id: "11-a2", sec: "11.1", level: 3, type: "num",
+    text: T`Calcolare $\displaystyle\int_0^1\frac{\log x}{\sqrt x}\,dx$.`,
+    answer: "-4",
+    solution: [T`Per parti: $\displaystyle\int\frac{\log x}{\sqrt x}dx=2\sqrt x\log x-\int\frac{2\sqrt x}{x}dx=2\sqrt x\log x-4\sqrt x$.`, T`Per $x\to0^+$: $\sqrt x\log x\to0$. Valore: $(0-4)-0=-4$.`] },
+
+  { id: "11-a3", sec: "11.1", level: 3, type: "num",
+    text: T`Calcolare $\displaystyle\int_{e^e}^{+\infty}\frac{dx}{x\log x\,(\log\log x)^2}$.`,
+    answer: "1",
+    solution: [T`Con $u=\log\log x$: $du=\dfrac{dx}{x\log x}$; per $x=e^e$ si ha $u=1$.`, T`$\displaystyle\int_1^{+\infty}\frac{du}{u^2}=1$.`] },
+
+  { id: "11-a4", sec: "11.2", level: 3, type: "interval", pool: ["improprio"],
+    text: T`Determinare i valori di $\alpha\in\mathbb R$ per cui converge $\displaystyle\int_0^{+\infty}\frac{\arctan x}{x^\alpha}\,dx$.`,
+    answer: "]1,2[",
+    solution: [T`Vicino a $0$: $\arctan x\sim x$, l'integranda è $\sim x^{1-\alpha}$: converge se $\alpha-1<1$, cioè $\alpha<2$.`,
+      T`All'infinito: $\arctan x\to\frac\pi2$, l'integranda è $\sim\frac\pi2x^{-\alpha}$: converge se $\alpha>1$.`, T`Converge per $\alpha\in\,]1,2[$.`] },
+
+  { id: "11-a5", sec: "11.2", level: 3, type: "interval", pool: ["improprio"],
+    text: T`Studiare per quali $\alpha\in\mathbb R$ la funzione $$f(x)=\frac{\arctan(x^2)}{x^\alpha(1+x)}$$ è sommabile in $(0,+\infty)$.`,
+    answer: "]0,3[",
+    solution: [T`$f>0$. Vicino a $0$: $\arctan(x^2)\sim x^2$, $f\sim x^{2-\alpha}$: sommabile se $\alpha-2<1$, cioè $\alpha<3$.`,
+      T`All'infinito: $f\sim\dfrac{\pi/2}{x^{\alpha+1}}$: sommabile se $\alpha+1>1$, cioè $\alpha>0$.`, T`Sommabile per $\alpha\in\,]0,3[$.`] },
+
+  { id: "11-a6", sec: "11.2", level: 3, type: "interval", pool: ["improprio"],
+    text: T`Determinare i valori di $\alpha>0$ per cui converge $\displaystyle\int_0^{\pi/2}\frac{(1-\cos x)^\alpha}{\sin^3x}\,dx$.`,
+    answer: "]1,+inf[",
+    solution: [T`L'unico punto critico è $x=0$ (in $\frac\pi2$ l'integranda è continua). Per $x\to0^+$: $(1-\cos x)^\alpha\sim\dfrac{x^{2\alpha}}{2^\alpha}$, $\sin^3x\sim x^3$.`,
+      T`L'integranda è $\sim\dfrac{1}{2^\alpha x^{3-2\alpha}}$: converge se $3-2\alpha<1$, cioè $\alpha>1$.`] }
 ]);

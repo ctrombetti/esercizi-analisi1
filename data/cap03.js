@@ -106,5 +106,48 @@ capitolo(3, [
   { id: "3-teo-4", sec: "3.4", level: 2, tag: "teoria", type: "tf", pool: ["teoria"],
     text: T`Se $a_n\to\ell$, allora ogni sottosuccessione $(a_{k_n})$ tende a $\ell$.`,
     answer: true,
-    solution: [T`Vero. Questo fatto si usa spesso «al contrario»: se due sottosuccessioni hanno limiti diversi, la successione non ha limite (ad esempio $(-1)^n$).`] }
+    solution: [T`Vero. Questo fatto si usa spesso «al contrario»: se due sottosuccessioni hanno limiti diversi, la successione non ha limite (ad esempio $(-1)^n$).`] },
+
+  { id: "3-a1", sec: "3.2", level: 3, type: "num",
+    text: T`Calcolare $\displaystyle\lim_{n\to+\infty}n\left[\left(1+\frac1n\right)^n-e\right]$.`,
+    answer: "-e/2",
+    hints: [T`Scrivi $\left(1+\frac1n\right)^n=e^{n\log(1+1/n)}$ e sviluppa il logaritmo al secondo ordine.`],
+    solution: [T`$n\log\left(1+\frac1n\right)=n\left(\frac1n-\frac1{2n^2}+o\left(\frac1{n^2}\right)\right)=1-\frac1{2n}+o\left(\frac1n\right)$.`,
+      T`$\left(1+\frac1n\right)^n=e\cdot e^{-\frac1{2n}+o(1/n)}=e\left(1-\frac1{2n}+o\left(\frac1n\right)\right)$.`,
+      T`Quindi $n\left[\left(1+\frac1n\right)^n-e\right]=-\frac e2+o(1)\to-\frac e2$.`] },
+
+  { id: "3-a2", sec: "3.2", level: 3, type: "num",
+    text: T`Calcolare $\displaystyle\lim_{n\to+\infty}\left[n^2\log\left(1+\frac1n\right)-n\right]$.`,
+    answer: "-1/2",
+    solution: [T`$\log\left(1+\frac1n\right)=\frac1n-\frac1{2n^2}+\frac1{3n^3}+o\left(\frac1{n^3}\right)$.`, T`$n^2\log\left(1+\frac1n\right)-n=-\frac12+\frac1{3n}+o\left(\frac1n\right)\to-\frac12$.`] },
+
+  { id: "3-a3", sec: "3.2", level: 3, type: "num", pool: ["succ"],
+    text: T`Calcolare $\displaystyle\lim_{n\to+\infty}\left(\cos\frac1n\right)^{n^2}$.`,
+    answer: "e^(-1/2)",
+    solution: [T`$\left(\cos\frac1n\right)^{n^2}=\exp\left(n^2\log\cos\frac1n\right)$.`, T`$\log\cos\frac1n\sim\cos\frac1n-1\sim-\frac{1}{2n^2}$, quindi l'esponente tende a $-\frac12$.`, T`Il limite è $e^{-1/2}=\frac1{\sqrt e}$.`] },
+
+  { id: "3-a4", sec: "3.3", level: 3, type: "num",
+    text: T`Calcolare $\displaystyle\lim_{n\to+\infty}\frac{\sqrt[n]{n!}}{n}$.`,
+    answer: "1/e",
+    hints: [T`Se $a_n>0$ e $\frac{a_{n+1}}{a_n}\to\ell$, allora anche $\sqrt[n]{a_n}\to\ell$. Applicalo ad $a_n=\frac{n!}{n^n}$.`],
+    solution: [T`$\dfrac{\sqrt[n]{n!}}{n}=\sqrt[n]{a_n}$ con $a_n=\dfrac{n!}{n^n}$.`,
+      T`$\dfrac{a_{n+1}}{a_n}=\left(\dfrac{n}{n+1}\right)^n=\left(1+\frac1n\right)^{-n}\to\frac1e$.`,
+      T`Per il criterio rapporto–radice anche $\sqrt[n]{a_n}\to\frac1e$.`] },
+
+  { id: "3-a5", sec: "3.1", level: 3, tag: "esame", fonte: "Prova intercorso 2023", type: "num", pool: ["succ"],
+    text: T`Calcolare $$\lim_{n\to+\infty}\frac{\left(\sqrt{n^2+3n}-\sqrt{n^2+n}\right)\left(\sqrt{\frac{n^2}{7n+n^2}}-1\right)}{n\log\left(\cos\left(\sin\frac1n\right)\right)}.$$`,
+    answer: "7",
+    solution: [T`$\sqrt{n^2+3n}-\sqrt{n^2+n}=\dfrac{2n}{\sqrt{n^2+3n}+\sqrt{n^2+n}}\to1$.`,
+      T`$\sqrt{\frac{n^2}{n^2+7n}}-1=\left(1+\frac7n\right)^{-1/2}-1\sim-\dfrac{7}{2n}$.`,
+      T`$\log\cos\left(\sin\frac1n\right)\sim-\frac12\sin^2\frac1n\sim-\frac{1}{2n^2}$, quindi il denominatore è $\sim-\frac1{2n}$.`,
+      T`Il limite è $\dfrac{1\cdot(-7/(2n))}{-1/(2n)}=7$.`] },
+
+  { id: "3-a6", sec: "3.2", level: 3, tag: "esame", fonte: "Prova intercorso 2023", type: "mc",
+    text: T`Al variare di $\alpha\in\mathbb R$, il limite $$\lim_{n\to+\infty}\left(\cos^2\frac1n\right)^{\frac{1}{\sqrt{1+\frac1{n^\alpha}}-1}}$$ vale:`,
+    options: [T`$1$ se $\alpha<2$, $\ e^{-2}$ se $\alpha=2$, $\ 0$ se $\alpha>2$`, T`$1$ per ogni $\alpha$`, T`$e^{-2}$ per ogni $\alpha>0$`, T`$0$ se $\alpha<2$, $\ e^{-2}$ se $\alpha=2$, $\ 1$ se $\alpha>2$`],
+    correct: 0,
+    solution: [T`Esponente della forma esponenziale: $E_n=\dfrac{2\log\cos\frac1n}{\sqrt{1+n^{-\alpha}}-1}$, con numeratore $\sim-\frac1{n^2}$.`,
+      T`Se $\alpha>0$: denominatore $\sim\frac{1}{2n^\alpha}$, quindi $E_n\sim-2n^{\alpha-2}$, che tende a $0$, $-2$, $-\infty$ per $\alpha<2$, $=2$, $>2$.`,
+      T`Se $\alpha=0$ il denominatore è la costante $\sqrt2-1$; se $\alpha<0$ tende a $+\infty$: in entrambi i casi $E_n\to0$.`,
+      T`Il limite è $e^{\lim E_n}$: $1$ per $\alpha<2$, $e^{-2}$ per $\alpha=2$, $0$ per $\alpha>2$.`] }
 ]);

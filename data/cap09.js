@@ -109,5 +109,64 @@ capitolo(9, [
     solution: [T`Con $t=x^{1/4}$: il denominatore è $t^3+4t^2+3t=t(t+1)(t+3)$, quindi l'integrale diventa $\displaystyle\int\frac{4t^2}{(t+1)(t+3)}\,dt$.`,
       T`$\dfrac{t^2}{(t+1)(t+3)}=1-\dfrac{4t+3}{(t+1)(t+3)}$ e $\dfrac{4t+3}{(t+1)(t+3)}=-\dfrac{1/2}{t+1}+\dfrac{9/2}{t+3}$.`,
       T`Integrale: $4t+2\log(t+1)-18\log(t+3)+c$.`,
-      T`Risultato: $4\sqrt[4]x+2\log\left(1+\sqrt[4]x\right)-18\log\left(\sqrt[4]x+3\right)+c$.`] }
+      T`Risultato: $4\sqrt[4]x+2\log\left(1+\sqrt[4]x\right)-18\log\left(\sqrt[4]x+3\right)+c$.`] },
+
+  { id: "9-a1", sec: "9.4", level: 3, tag: "esame", fonte: "Prova scritta 11/03/2024", type: "expr", upToConst: true, domain: [0.3, 1.0], pool: ["intind"],
+    text: T`Calcolare $$\int\frac{dx}{2\sin x+\cos x-1}.$$`,
+    answer: "log(abs(tan(x/2)/(2-tan(x/2))))/2", label: T`$\int=$`,
+    hints: [T`Sostituzione $t=\tan\frac x2$: $\sin x=\frac{2t}{1+t^2}$, $\cos x=\frac{1-t^2}{1+t^2}$, $dx=\frac{2\,dt}{1+t^2}$.`],
+    solution: [T`Con $t=\tan\frac x2$: $2\sin x+\cos x-1=\dfrac{4t+1-t^2-1-t^2}{1+t^2}=\dfrac{2t(2-t)}{1+t^2}$.`,
+      T`L'integrale diventa $\displaystyle\int\frac{2}{2t(2-t)}\,dt=\int\frac{dt}{t(2-t)}=\frac12\int\left(\frac1t+\frac1{2-t}\right)dt=\frac12\log\left|\frac{t}{2-t}\right|+c$.`,
+      T`Risultato: $\dfrac12\log\left|\dfrac{\tan(x/2)}{2-\tan(x/2)}\right|+c$.`] },
+
+  { id: "9-a2", sec: "9.4", level: 3, tag: "esame", fonte: "Prova scritta 12/06/2023", type: "expr", upToConst: true, domain: [0.2, 1.4], pool: ["intind"],
+    text: T`Calcolare $$\int\frac{\sin^3x\;e^{\sin x}}{\tan x}\,dx.$$`,
+    answer: "e^(sin(x))*(sin(x)^2-2*sin(x)+2)", label: T`$\int=$`,
+    solution: [T`$\dfrac{\sin^3x}{\tan x}=\sin^2x\cos x$. Con $u=\sin x$, $du=\cos x\,dx$: $\displaystyle\int u^2e^u\,du$.`,
+      T`Per parti due volte: $\displaystyle\int u^2e^u\,du=e^u(u^2-2u+2)+c$.`, T`Risultato: $e^{\sin x}\left(\sin^2x-2\sin x+2\right)+c$.`] },
+
+  { id: "9-a3", sec: "9.4", level: 3, tag: "esame", fonte: "Prova scritta 04/07/2023", type: "expr", upToConst: true, domain: [-1, 1.5], pool: ["intind"],
+    text: T`Calcolare $$\int\frac{e^{4x}}{\sqrt{2+e^{2x}}}\,dx.$$`,
+    answer: "(2+e^(2x))^(3/2)/3-2*sqrt(2+e^(2x))", label: T`$\int=$`,
+    solution: [T`Con $u=2+e^{2x}$: $du=2e^{2x}dx$ ed $e^{4x}dx=e^{2x}\cdot e^{2x}dx=(u-2)\frac{du}2$.`,
+      T`$\displaystyle\frac12\int\frac{u-2}{\sqrt u}\,du=\frac12\left(\frac23u^{3/2}-4u^{1/2}\right)=\frac{u^{3/2}}3-2\sqrt u+c$.`,
+      T`Risultato: $\dfrac{(2+e^{2x})^{3/2}}{3}-2\sqrt{2+e^{2x}}+c$.`] },
+
+  { id: "9-a4", sec: "9.4", level: 3, tag: "esame", fonte: "Prova scritta 15/05/2023", type: "expr", upToConst: true, domain: [-1, 2], pool: ["intind"],
+    text: T`Calcolare $$\int\frac{e^x+\sqrt{e^x}}{e^x\left(e^x+1\right)}\,dx.$$`,
+    answer: "x-2*e^(-x/2)-log(e^x+1)-2*atan(e^(x/2))", label: T`$\int=$`,
+    solution: [T`Con $t=e^{x/2}$: $x=2\log t$, $dx=\frac2t\,dt$. L'integrale diventa $\displaystyle\int\frac{t^2+t}{t^2(t^2+1)}\cdot\frac2t\,dt=2\int\frac{t+1}{t^2(t^2+1)}\,dt$.`,
+      T`Decomposizione: $\dfrac{2(t+1)}{t^2(t^2+1)}=\dfrac2t+\dfrac2{t^2}-\dfrac{2t+2}{t^2+1}$.`,
+      T`Primitiva: $2\log t-\dfrac2t-\log(t^2+1)-2\arctan t$.`,
+      T`Con $t=e^{x/2}$: $x-2e^{-x/2}-\log(e^x+1)-2\arctan\left(e^{x/2}\right)+c$.`] },
+
+  { id: "9-a5", sec: "9.4", level: 3, tag: "esame", fonte: "Prova scritta 09/01/2024", type: "expr", upToConst: true, domain: [-1, 4], pool: ["intind"],
+    text: T`Calcolare $$\int\frac{dx}{\sqrt{x+2}\,(x+7)}.$$`,
+    answer: "2/sqrt(5)*atan(sqrt(x+2)/sqrt(5))", label: T`$\int=$`,
+    solution: [T`Con $t=\sqrt{x+2}$: $x+7=t^2+5$, $dx=2t\,dt$. L'integrale diventa $\displaystyle\int\frac{2\,dt}{t^2+5}$.`, T`$=\dfrac2{\sqrt5}\arctan\dfrac{t}{\sqrt5}+c=\dfrac2{\sqrt5}\arctan\sqrt{\dfrac{x+2}5}+c$.`] },
+
+  { id: "9-a6", sec: "9.4", level: 3, tag: "esame", fonte: "Prova scritta 16/12/2021", type: "expr", upToConst: true, domain: [-0.9, 0.9], pool: ["intind"],
+    text: T`Calcolare $$\int e^{\arcsin x}\,dx.$$`,
+    answer: "e^(asin(x))*(x+sqrt(1-x^2))/2", label: T`$\int=$`,
+    solution: [T`Con $x=\sin t$, $t\in\left[-\frac\pi2,\frac\pi2\right]$: $\displaystyle\int e^t\cos t\,dt$.`,
+      T`Per parti due volte (come per $\int e^t\sin t\,dt$): $\displaystyle\int e^t\cos t\,dt=\frac{e^t(\sin t+\cos t)}2+c$.`,
+      T`Poiché $\cos t=\sqrt{1-x^2}$: $\dfrac{e^{\arcsin x}\left(x+\sqrt{1-x^2}\right)}2+c$.`] },
+
+  { id: "9-a7", sec: "9.4", level: 3, tag: "esame", fonte: "Prova scritta 15/05/2023 (fila B)", type: "expr", upToConst: true, domain: [-1.2, 1.2], pool: ["intind"],
+    text: T`Calcolare $$\int\frac{2\cos x}{-\cos^2x+\sin x-11}\,dx.$$`,
+    answer: "2/7*log(abs((sin(x)-3)/(sin(x)+4)))", label: T`$\int=$`,
+    solution: [T`Con $u=\sin x$: $-\cos^2x=u^2-1$, quindi il denominatore è $u^2+u-12=(u+4)(u-3)$.`,
+      T`$\displaystyle\int\frac{2\,du}{(u+4)(u-3)}=\frac27\int\left(\frac1{u-3}-\frac1{u+4}\right)du=\frac27\log\left|\frac{u-3}{u+4}\right|+c$.`,
+      T`Risultato: $\dfrac27\log\dfrac{3-\sin x}{\sin x+4}+c$.`] },
+
+  { id: "9-a8", sec: "9.2", level: 3, type: "expr", upToConst: true, domain: [-2, 2],
+    text: T`Calcolare $\displaystyle\int\log\left(x+\sqrt{1+x^2}\right)dx$.`,
+    answer: "x*log(x+sqrt(1+x^2))-sqrt(1+x^2)", label: T`$\int=$`,
+    solution: [T`$\dfrac{d}{dx}\log\left(x+\sqrt{1+x^2}\right)=\dfrac{1+\frac{x}{\sqrt{1+x^2}}}{x+\sqrt{1+x^2}}=\dfrac1{\sqrt{1+x^2}}$.`,
+      T`Per parti: $x\log\left(x+\sqrt{1+x^2}\right)-\displaystyle\int\frac{x}{\sqrt{1+x^2}}\,dx=x\log\left(x+\sqrt{1+x^2}\right)-\sqrt{1+x^2}+c$.`] },
+
+  { id: "9-a9", sec: "9.3", level: 3, type: "expr", upToConst: true, domain: [0.2, 3], pool: ["intind"],
+    text: T`Calcolare $\displaystyle\int\frac{dx}{x^3+x}$ per $x>0$.`,
+    answer: "log(x)-log(x^2+1)/2", label: T`$\int=$`,
+    solution: [T`$\dfrac1{x(x^2+1)}=\dfrac1x-\dfrac{x}{x^2+1}$.`, T`Primitiva: $\log x-\frac12\log(x^2+1)+c=\log\dfrac{x}{\sqrt{x^2+1}}+c$.`] }
 ]);

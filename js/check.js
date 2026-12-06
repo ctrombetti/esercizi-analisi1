@@ -165,7 +165,8 @@
         return { ok: false, msg: hintSet(G, A) };
       }
       case "tuple": {
-        const g = splitTop(normalize(given).replace(/^\(|\)$/g, "")), a = p.answer;
+        let gs = normalize(given).trim(); if (/^\(.*\)$/.test(gs) && splitTop(gs.slice(1, -1)).length === p.answer.length) gs = gs.slice(1, -1);
+        const g = splitTop(gs), a = p.answer;
         if (g.length !== a.length) return { ok: false, msg: "Servono " + a.length + " valori separati da virgole." };
         const ok = a.every((x, i) => close(evalNum(g[i]), evalNum(String(x))));
         return { ok };

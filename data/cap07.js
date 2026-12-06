@@ -130,5 +130,61 @@ capitolo(7, [
     text: T`Calcolare $$\lim_{x\to0}\frac{\log(1-x\arcsin x)+\sin^2x}{\tan^2x}.$$`,
     answer: "0",
     solution: [T`Denominatore $\sim x^2$. Al numeratore i termini di ordine $2$ si cancellano: $\log(1-x\arcsin x)=-x^2+o(x^2)$ e $\sin^2x=x^2+o(x^2)$.`,
-      T`Più precisamente il numeratore è $-x^4+o(x^4)$ (infinitesimo di ordine $4$), quindi il rapporto tende a $0$.`] }
+      T`Più precisamente il numeratore è $-x^4+o(x^4)$ (infinitesimo di ordine $4$), quindi il rapporto tende a $0$.`] },
+
+  { id: "7-a1", sec: "7.3", level: 3, type: "num", pool: ["taylor"],
+    text: T`Calcolare $\displaystyle\lim_{x\to0}\frac{e^{\sin x}-e^x}{x^3}$.`,
+    answer: "-1/6",
+    solution: [T`$e^{\sin x}-e^x=e^x\left(e^{\sin x-x}-1\right)$ e $\sin x-x=-\frac{x^3}6+o(x^3)\to0$.`, T`Quindi $e^{\sin x}-e^x\sim\sin x-x\sim-\frac{x^3}6$. Il limite è $-\frac16$.`] },
+
+  { id: "7-a2", sec: "7.3", level: 3, type: "num",
+    text: T`Calcolare $\displaystyle\lim_{x\to0}\frac{(1+x)^{1/x}-e+\frac e2x}{x^2}$.`,
+    answer: "11*e/24",
+    solution: [T`$\dfrac{\log(1+x)}x=1-\dfrac x2+\dfrac{x^2}3+o(x^2)$.`,
+      T`$(1+x)^{1/x}=e\cdot e^{-\frac x2+\frac{x^2}3+o(x^2)}=e\left(1-\frac x2+\frac{x^2}3+\frac{x^2}8+o(x^2)\right)$.`,
+      T`Il coefficiente di $x^2$ è $e\left(\frac13+\frac18\right)=\frac{11}{24}e$, che è il limite.`] },
+
+  { id: "7-a3", sec: "7.2", level: 3, type: "tuple",
+    text: T`Determinare $a,b\in\mathbb R$ tali che $\displaystyle\lim_{x\to0}\frac{e^x-1-ax-bx^2}{x^3}$ sia finito (scrivi: $a,\ b$).`,
+    answer: ["1", "1/2"],
+    solution: [T`$e^x-1-ax-bx^2=(1-a)x+\left(\frac12-b\right)x^2+\frac{x^3}6+o(x^3)$.`, T`Il limite è finito se e solo se $a=1$ e $b=\frac12$; in tal caso vale $\frac16$.`] },
+
+  { id: "7-a4", sec: "7.2", level: 3, type: "num",
+    text: T`Determinare il coefficiente $c$ della parte principale $c\,x^k$ di $\sin(\sin x)-\tan(\tan x)$ per $x\to0$.`,
+    answer: "-1",
+    solution: [T`$\sin(\sin x)=\sin x-\frac{\sin^3x}6+o(x^3)=x-\frac{x^3}6-\frac{x^3}6+o(x^3)=x-\frac{x^3}3+o(x^3)$.`,
+      T`$\tan(\tan x)=\tan x+\frac{\tan^3x}3+o(x^3)=x+\frac{x^3}3+\frac{x^3}3+o(x^3)=x+\frac23x^3+o(x^3)$.`,
+      T`Differenza: $-x^3+o(x^3)$: parte principale $-x^3$, quindi $c=-1$ (ordine $3$).`] },
+
+  { id: "7-a5", sec: "7.4", level: 3, tag: "esame", fonte: "Prova scritta 11/03/2024", type: "num", pool: ["taylor"],
+    text: T`Calcolare $$\lim_{x\to0}\frac{\left[\sin(\log(1+2x))-e^{2x}+1\right]^2}{\sin^2x-(\arcsin x)^2}.$$`,
+    answer: "-24",
+    solution: [T`Denominatore: $\sin^2x=x^2-\frac{x^4}3+o(x^4)$, $\arcsin^2x=x^2+\frac{x^4}3+o(x^4)$: differenza $-\frac23x^4+o(x^4)$.`,
+      T`Basta l'ordine $2$ dentro la parentesi: $\log(1+2x)=2x-2x^2+o(x^2)$, quindi $\sin(\log(1+2x))=2x-2x^2+o(x^2)$; $\ e^{2x}-1=2x+2x^2+o(x^2)$.`,
+      T`Parentesi: $-4x^2+o(x^2)$; al quadrato: $16x^4+o(x^4)$.`, T`Il limite è $\dfrac{16}{-2/3}=-24$.`] },
+
+  { id: "7-a6", sec: "7.4", level: 3, tag: "esame", fonte: "Prova scritta 12/06/2023", type: "num", pool: ["taylor"],
+    text: T`Calcolare $$\lim_{x\to0}\frac{\log^2(1+3x)-9x^2\cos2x}{-9\sin x+9\arctan x}.$$`,
+    answer: "18",
+    solution: [T`Denominatore: $9\left(\arctan x-\sin x\right)=9\left(-\frac{x^3}3+\frac{x^3}6\right)+o(x^3)=-\frac32x^3+o(x^3)$.`,
+      T`$\log(1+3x)=3x-\frac92x^2+o(x^2)$, quindi $\log^2(1+3x)=9x^2-27x^3+o(x^3)$; $\ 9x^2\cos2x=9x^2+o(x^3)$.`,
+      T`Numeratore: $-27x^3+o(x^3)$. Il limite è $\dfrac{-27}{-3/2}=18$.`] },
+
+  { id: "7-a7", sec: "7.4", level: 3, tag: "esame", fonte: "Prova scritta 12/06/2023 (fila B)", type: "num", pool: ["taylor"],
+    text: T`Calcolare $$\lim_{x\to0}\frac{\log^2(1+x)+x^2\tan x-x^2}{\sqrt{1+3x^4}-\cos x-\frac{x^2}2}.$$`,
+    answer: "22/35",
+    solution: [T`Denominatore: $\sqrt{1+3x^4}=1+\frac32x^4+o(x^4)$, $\cos x=1-\frac{x^2}2+\frac{x^4}{24}+o(x^4)$: risulta $\left(\frac32-\frac1{24}\right)x^4=\frac{35}{24}x^4+o(x^4)$.`,
+      T`$\log(1+x)=x-\frac{x^2}2+\frac{x^3}3+o(x^3)$, quindi $\log^2(1+x)=x^2-x^3+\left(\frac14+\frac23\right)x^4+o(x^4)=x^2-x^3+\frac{11}{12}x^4+o(x^4)$.`,
+      T`$x^2\tan x=x^3+o(x^4)$. Numeratore: $\frac{11}{12}x^4+o(x^4)$.`, T`Il limite è $\dfrac{11/12}{35/24}=\dfrac{22}{35}$.`] },
+
+  { id: "7-a8", sec: "7.4", level: 3, tag: "esame", fonte: "Prova scritta 09/01/2024", type: "num", pool: ["taylor"],
+    text: T`Calcolare $$\lim_{x\to0}\frac{\left(\cos x-e^{x^2}\right)^2}{\arcsin(x^2)-\log(1+x^2)}.$$`,
+    answer: "9/2",
+    solution: [T`Numeratore: $\cos x-e^{x^2}=-\frac{x^2}2-x^2+o(x^2)=-\frac32x^2+o(x^2)$; al quadrato $\frac94x^4+o(x^4)$.`,
+      T`Denominatore: $\arcsin(x^2)=x^2+o(x^4)$, $\log(1+x^2)=x^2-\frac{x^4}2+o(x^4)$: differenza $\frac{x^4}2+o(x^4)$.`, T`Il limite è $\dfrac{9/4}{1/2}=\dfrac92$.`] },
+
+  { id: "7-a9", sec: "7.4", level: 3, tag: "esame", fonte: "Prova scritta 07/09/2021", type: "num",
+    text: T`Calcolare $$\lim_{x\to0}\left(1-\sin x+x\right)^{\frac{1}{\tan^3x}}.$$`,
+    answer: "e^(1/6)",
+    solution: [T`Forma $1^\infty$: la funzione è $\exp\left(\dfrac{\log(1+x-\sin x)}{\tan^3x}\right)$.`, T`$x-\sin x\sim\frac{x^3}6\to0$, quindi $\log(1+x-\sin x)\sim\frac{x^3}6$; $\tan^3x\sim x^3$.`, T`Il limite è $e^{1/6}$.`] }
 ]);
